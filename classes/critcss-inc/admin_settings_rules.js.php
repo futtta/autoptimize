@@ -87,19 +87,27 @@ function drawTable(critCssArray) {
                 <?php
                 if ( apply_filters( 'autoptimize_filter_ccss_paths_clickable', true ) ) {
                     ?>
-                    target = '<a href="<?php echo AUTOPTIMIZE_WP_SITE_URL; ?>' + i + '" target="_blank">' + i + '</a>';
-                    <?php
+                    target = jQuery('<a>', {
+                        href: '<?php echo AUTOPTIMIZE_WP_SITE_URL; ?>' + encodeURI(i),
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        text: i
+                    });
+                <?php
                 } else {
                     ?>
-                    target = i;
+                      target = jQuery('<span>').text(i);
                     <?php
                 }
                 ?>
             } else {
-                target = i.replace(/(woo_|template_|custom_post_|edd_|bp_|bbp_)/,'');
+                target = jQuery('<span>').text(i.replace(/(woo_|template_|custom_post_|edd_|bp_|bbp_)/,''));
             }
 
-            jQuery("#rules-list").append("<tr " + auto_style + "class='rule "+k+"Rule'><td class='type'><span class='badge " + typeClass + "'>" + type + "</span></td><td class='target'>" + target + "</td><td class='file'>" + file + "</td><td class='btn edit'><span class=\"button-secondary\" id=\"" + nodeId + "_edit\"><?php esc_html_e( 'Edit', 'autoptimize' ); ?></span></td><td class='btn delete'><span class=\"button-secondary\" id=\"" + nodeId + "_remove\"><?php esc_html_e( 'Remove', 'autoptimize' ); ?></span></td></tr>");
+            var $row = jQuery("<tr " + auto_style + "class='rule "+k+"Rule'><td class='type'><span class='badge " + typeClass + "'>" + type + "</span></td><td class='target'></td><td class='file'>" + file + "</td><td class='btn edit'><span class=\"button-secondary\" id=\"" + nodeId + "_edit\"><?php esc_html_e( 'Edit', 'autoptimize' ); ?></span></td><td class='btn delete'><span class=\"button-secondary\" id=\"" + nodeId + "_remove\"><?php esc_html_e( 'Remove', 'autoptimize' ); ?></span></td></tr>");
+            $row.find("td.target").append(target);
+            jQuery("#rules-list").append($row);
+            
             if ( typeClass == 'manual' || api_active == 1 ) {
                 jQuery("#" + nodeId + "_edit").click(function(){addEditRow(this.id);});
             }

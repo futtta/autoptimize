@@ -73,10 +73,10 @@ class autoptimizeCriticalCSSEnqueue {
         }
 
         // ensure the path does not contain a potentially malicious payload
-         if ( $req_path !== esc_url( $req_path ) ) {
-            $this->criticalcss->log( 'Job not enqueued looks like the path contains malicious ; ' . esc_url( $req_path ), 3 );
+        if ( false === $this->check_path( $req_path ) ) {
+            $this->criticalcss->log( 'Job not enqueued because it looks like the path contains malicious silliness; ' . esc_url( $req_path ), 3 );
             return;
-        }
+        } 
 
         // Check if we have a lang param. we need to keep as WPML can switch languages based on that
         // and that includes RTL -> LTR so diff. structure, so rules would be RTL vs LTR
@@ -337,5 +337,13 @@ class autoptimizeCriticalCSSEnqueue {
             $rtn = false;
         }
         return ( $rtn );
+    }
+
+    public static function check_path( $_path ) {
+        if ( $_path !== esc_url( $_path ) || false === preg_match( '#^(?:[A-Za-z0-9\-._~!$&\'()*+,;=:@/]|%[0-9A-Fa-f]{2})*$#D', $_path ) ) {
+            return false;
+        }
+
+        return true;
     }
 }
