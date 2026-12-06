@@ -323,6 +323,7 @@ Just [fork Autoptimize on Github](https://github.com/futtta/autoptimize) and cod
 
 = 3.1.18 =
 * improve CCSS file content fetching to ensure it also works in setups like e.g. Pantheon, hat tip to Corky for helping out!
+* improve CCSS rule & queue output 
 
 = 3.1.17 =
 * fix regression with image optimization when W3 Total Cache is active, thanks to Andy for reporting & confirming fix
