@@ -5,7 +5,7 @@ Donate link: http://blog.futtta.be/2013/10/21/do-not-donate-to-me/
 License: GPLv3
 License URI: [https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 3.1.18
 
@@ -323,7 +323,8 @@ Just [fork Autoptimize on Github](https://github.com/futtta/autoptimize) and cod
 
 = 3.1.18 =
 * improve CCSS file content fetching to ensure it also works in setups like e.g. Pantheon, hat tip to Corky for helping out!
-* improve CCSS rule & queue output 
+* improve CCSS rule & queue output
+* confirmed working with WordPress 7.2
 
 = 3.1.17 =
 * fix regression with image optimization when W3 Total Cache is active, thanks to Andy for reporting & confirming fix
