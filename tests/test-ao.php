@@ -3285,4 +3285,20 @@ MARKUP;
             $this->assertEquals( 1, 1 ); // just to ensure this isn't marked as a risky test.
         }
     }
+
+    /**
+     * Test path-checking in CCSS
+     */
+    public function test_path_ccss()
+    {
+        $testpaths = array( 'https://example.com/a%20b/c', 'https://example.com/a b/c', 'https://example.com/café', 'https://example.com/caf&eacute;', 'wordpress/figcaption-test/sample-page/&lt;img/src=x onerror=alert(document.domain)&gt;', 'wordpress/figcaption-test/sample-page/<img/src=x onerror=alert(document.domain)>', 'https://example.com/x;y=1/@z?q=1#frag', );
+        $expected  = array( true, false, true, true, false, false, true );
+        $actual    = array();
+
+        foreach ( $testpaths as $_path ) {
+            $actual[] = autoptimizeCriticalCSSEnqueue::check_path( $_path );
+        }
+
+        $this->assertEquals( $expected, $actual );
+    }
 }
