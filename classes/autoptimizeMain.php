@@ -92,7 +92,13 @@ class autoptimizeMain
     public function setup()
     {
         // Do we gzip in php when caching or is the webserver doing it?
-        define( 'AUTOPTIMIZE_CACHE_NOGZIP', (bool) autoptimizeOptionWrapper::get_option( 'autoptimize_cache_nogzip' ) );
+        define(
+            'AUTOPTIMIZE_CACHE_NOGZIP',
+            (bool) autoptimizeOptionWrapper::get_option(
+                'autoptimize_cache_nogzip',
+                autoptimizeConfig::get_defaults()['autoptimize_cache_nogzip']
+            )
+        );
 
         // These can be overridden by specifying them in wp-config.php or such.
         if ( ! defined( 'AUTOPTIMIZE_WP_CONTENT_NAME' ) ) {
